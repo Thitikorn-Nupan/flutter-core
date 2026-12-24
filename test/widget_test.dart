@@ -5,7 +5,7 @@ import 'package:core/main.dart';
 import 'package:core/shared_widgets/topic_button.dart';
 
 void main() {
-  testWidgets('Home shows 9 topic buttons and opens Structure Main App', (WidgetTester tester) async {
+  testWidgets('Home shows 12 topic buttons and opens Structure Main App', (WidgetTester tester) async {
     // จำลองขนาดจอมือถือ (GridView สร้างเฉพาะปุ่มที่มองเห็นบนจอ)
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1.0;
@@ -13,8 +13,8 @@ void main() {
 
     await tester.pumpWidget(const MainApp());
 
-    // หน้าหลักต้องมีปุ่ม 9 ปุ่ม
-    expect(find.byType(TopicButton), findsNWidgets(9));
+    // หน้าหลักต้องมีปุ่ม 12 ปุ่ม
+    expect(find.byType(TopicButton), findsNWidgets(12));
 
     // กดปุ่ม 1 -> ไปหน้า Structure Main App
     await tester.tap(find.text('Structure Main App'));

@@ -1,12 +1,23 @@
 // imports the flutter package, material. The material is a flutter package to create user interface according to the Material design guidelines specified by Android.
+import 'package:core/features/layout_constraints/layout_constraints_page.dart';
+
+import 'features/stateless_widget_stateful_widget/stateless_widget_stateful_widget_page.dart';
 import 'features/profile_developer_using_flutter_core_widgets/profile_developer_using_flutter_core_widgets_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:logging/logging.dart';
+import 'core/logging/app_logger.dart';
 import 'features/structure_main_app/structure_main_app_page.dart';
 import 'models/topic.dart';
 import 'shared_widgets/topic_button.dart';
 
+// Logger ของไฟล์นี้ : ชื่อ 'Main' จะแสดงใน log ทุกบรรทัด
+final _log = Logger('Main');
+
 // this is the main entry point of the application.
 void main() {
+  AppLogger.init(); // ตั้งค่า log ครั้งเดียวก่อนเริ่มแอป (เหมือน winston.createLogger)
+  _log.info('App starting');
+
   const app = MainApp();
   runApp(app); // เริ่มต้น Flutter Application เปรียบเหมือน createApp(App).mount('#app');
 }
@@ -35,13 +46,13 @@ class MainApp extends StatelessWidget { // StatelessWidget (บังคับ�
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const HomePage(), // หน้าจอหลัก
-      debugShowCheckedModeBanner: false,
+      home: const HomePage(), // ** หน้าจอหลัก สังเกตว่าเราใส่ HomePage() ใน Property home นี่คือการนำ Widget หนึ่งไปเป็น Child ของอีก Widget หนึ่ง
+      debugShowCheckedModeBanner: false, // แสดงหรือซ่อน Debug Banner
     );
     return materialApp;
   }
 }
-/// รายการ Topic ทั้งหมด 9 ปุ่ม (เหมือน array ของ object ใน JS)
+/// รายการ Topic ทั้งหมด 12 ปุ่ม (เหมือน array ของ object ใน JS)
 /// เพิ่มหน้าใหม่ได้โดยใส่ page: (title) => YourPage(title: title)
 final List<Topic> topics = [
   Topic(
@@ -54,33 +65,48 @@ final List<Topic> topics = [
       icon: Icons.text_fields,
       page: (title) => ProfileDeveloperUsingFlutterCoreWidgetsPage(title: title),
   ),
-  const Topic(
-      title: 'Dropdown',
-      icon: Icons.arrow_drop_down_circle
+  Topic(
+      title: 'StatelessWidget & StatefulWidget Learning',
+      icon: Icons.arrow_drop_down_circle,
+      page: (title) => StatelessWidgetStatefulWidgetPage(title: title),
+  ),
+  Topic(
+      title: 'Layout & Constraints (Expanded, Flexible, Spacer)',
+      icon: Icons.dashboard,
+      page: (title) => LayoutConstraintsPage(title: title),
+
   ),
   const Topic(
-      title: 'Checkbox & Radio',
-      icon: Icons.check_box
-  ),
-  const Topic(
-      title: 'Switch & Slider',
-      icon: Icons.toggle_on
-  ),
-  const Topic(
-      title: 'Date Picker',
-      icon: Icons.calendar_month
+      title: 'Input & Form',
+      icon: Icons.edit_note
   ),
   const Topic(
       title: 'ListView',
       icon: Icons.list
   ),
   const Topic(
-      title: 'Dialog & SnackBar',
-      icon: Icons.chat_bubble
+      title: 'Navigation, Dialog & SnackBar',
+      icon: Icons.alt_route
   ),
   const Topic(
-      title: 'Form Validation',
-      icon: Icons.fact_check
+      title: 'Async & Future',
+      icon: Icons.hourglass_top
+  ),
+  const Topic(
+      title: 'REST API & JSON Model',
+      icon: Icons.cloud_download
+  ),
+  const Topic(
+      title: 'Shared State',
+      icon: Icons.shopping_cart
+  ),
+  const Topic(
+      title: 'Local Storage',
+      icon: Icons.save
+  ),
+  const Topic(
+      title: 'Mini Project',
+      icon: Icons.rocket_launch
   ),
 ];
 
@@ -93,6 +119,8 @@ class HomePage extends StatelessWidget {
     if (builder == null) {
       return;
     }
+    _log.info('Open topic: ${topic.title}');
+    // MaterialApp คือ Application-level Widget
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => builder(topic.title)));
   }
 

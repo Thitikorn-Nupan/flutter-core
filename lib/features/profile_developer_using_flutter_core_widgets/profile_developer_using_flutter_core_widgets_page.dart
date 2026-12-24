@@ -1,4 +1,9 @@
+import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
+
+// ประกาศ Logger ไว้นอก class (top-level) เพราะ class นี้มี const constructor
+// จึงสร้าง field ที่ไม่ใช่ const ใน class ไม่ได้
+final _log = Logger('ProfilePage');
 
 class ProfileDeveloperUsingFlutterCoreWidgetsPage extends StatelessWidget {
   const ProfileDeveloperUsingFlutterCoreWidgetsPage({
@@ -32,9 +37,20 @@ class ProfileDeveloperUsingFlutterCoreWidgetsPage extends StatelessWidget {
     SizedBox	กำหนดระยะห่าง
     ElevatedButton	ปุ่มกด
   */
+
+  void _handleContact() {
+    _log.info('Contact Me Clicked! (info)'); // แทน print() : มี time, level, file:line ให้อัตโนมัติ
+    _log.fine('Contact Me Clicked! (debug)');          // ≈ logger.debug
+    _log.warning('Contact Me Clicked! (warning)'); // แทน print() : มี time, level, file:line ให้อัตโนมัติ
+    _log.severe('Contact Me Clicked! (error)',null,null); // แทน print() : มี time, level, file:line ให้อัตโนมัติ
+    // _log.severe('โหลดไม่สำเร็จ', e, st);
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+
+
+    return Scaffold( // Scaffold เปรียบเสมือนโครงสร้างหลักของหน้า Mobile Application
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
         title: Text(title),
@@ -44,9 +60,16 @@ class ProfileDeveloperUsingFlutterCoreWidgetsPage extends StatelessWidget {
           child: Padding(
             padding: EdgeInsets.all(16.0),
             child: Column(
+              // Column ใช้เรียง Child Widgets ในแนวตั้ง เช่น 1 2 3 4 5 (บนลงล่าง)
+              // ส่วน Row ใช้เรียง Child Widgets ในแนวนอน เช่น 1 2 3 4 5 (ซ้ายไปขวา)
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                const CircleAvatar(
+                // คุณจะเห็นว่า Code ของเรามี const อยู่เยอะมาก
+                // const ใช้สร้าง Compile-time Constant เมื่อค่าที่กำหนดสามารถรู้ได้ตั้งแต่ Compile Time
+                // ข้อดีคือช่วยให้ Code มีความชัดเจน และ Flutter สามารถใช้ประโยชน์จาก Immutable Widget Configuration ได้
+                // - ใช้ const เมื่อ Widget และค่าที่ส่งเข้าไปเป็นค่าคงที่ได้
+                // - ไม่จำเป็นต้องใส่ const ทุกจุด
+                CircleAvatar(
                   radius: 50,
                   backgroundImage: AssetImage('assets/images/profile.png'),
                   // child: Icon( // add icon inside CircleAvatar
@@ -57,6 +80,8 @@ class ProfileDeveloperUsingFlutterCoreWidgetsPage extends StatelessWidget {
                 ),
 
                 const SizedBox(height: 16),
+                // ใช้กำหนดพื้นที่ว่างระหว่าง Widget ; margin-bottom: 20px;
+                // แต่ใน Flutter เรานิยมใช้ SizedBox เพื่อเว้นระยะระหว่าง Child ภายใน Layout
                 const Text(
                   'Thitikorn Nupan',
                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
@@ -95,9 +120,14 @@ class ProfileDeveloperUsingFlutterCoreWidgetsPage extends StatelessWidget {
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
-                    onPressed: () {
-                      print('Contact Me Clicked!');
-                    },
+                    // onPressed
+                    // นี่คือ Callback Function ที่จะทำงานเมื่อผู้ใช้กดปุ่ม
+                    // เปรียบเทียบกับ Vue: <button @click="handleContact">
+                    /*onPressed: () {
+                      _handleContact();
+                    },*/
+                    // or
+                    onPressed: _handleContact,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.blue,
                       foregroundColor: Colors.white,
