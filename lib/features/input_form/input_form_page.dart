@@ -85,7 +85,7 @@ class BookingForm extends StatefulWidget {
 }
 
 class _BookingFormState extends State<BookingForm> {
-  final _formKey = GlobalKey<FormState>();
+  final _formKey = GlobalKey<FormState>(); // GlobalKey<FormState> คือ key ที่ใช้ในการอ้างอิง Form เพื่อให้สามารถเข้าถึง state ของ Form ได้
   final _nameController = TextEditingController();
   final _phoneController = TextEditingController();
   bool _needParking = false;
@@ -125,6 +125,7 @@ class _BookingFormState extends State<BookingForm> {
 
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
+    _log.info('${_formKey.currentState?.context}');
     _log.info(
       'จอง: ${_nameController.text}, ${_phoneController.text}, '
           'วันที่: $_date, ที่จอดรถ: $_needParking',

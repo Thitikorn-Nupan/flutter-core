@@ -1,7 +1,9 @@
 // imports the flutter package, material. The material is a flutter package to create user interface according to the Material design guidelines specified by Android.
+import 'package:core/features/async_future/async_future_page.dart';
 import 'package:core/features/input_form/input_form_page.dart';
 import 'package:core/features/layout_constraints/layout_constraints_page.dart';
 import 'package:core/features/listview/listview_page.dart';
+import 'package:core/features/navigation/navigation_page.dart';
 
 import 'features/stateless_widget_stateful_widget/stateless_widget_stateful_widget_page.dart';
 import 'features/profile_developer_using_flutter_core_widgets/profile_developer_using_flutter_core_widgets_page.dart';
@@ -89,13 +91,16 @@ final List<Topic> topics = [
       icon: Icons.list ,
       page: (title) => ListviewPage(title: title),
   ),
-  const Topic(
+   Topic(
       title: 'Navigation, Dialog & SnackBar',
-      icon: Icons.alt_route
+      icon: Icons.alt_route,
+      page: (title) => NavigationPage(title: title),
+
   ),
-  const Topic(
-      title: 'Async & Future',
-      icon: Icons.hourglass_top
+  Topic(
+    title: 'Async & Future',
+    icon: Icons.hourglass_top,
+    page: (title) => AsyncFuturePage(title: title),
   ),
   const Topic(
       title: 'REST API & JSON Model',

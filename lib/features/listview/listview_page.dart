@@ -82,9 +82,10 @@ class _ShoppingListState2 extends State<ShoppingList2> {
     ShoppingItem(id: 1, name: 'กาแฟ'),
     ShoppingItem(id: 2, name: 'นม', quantity: 2),
     ShoppingItem(id: 3, name: 'ขนมปัง'),
+    ShoppingItem(id: 4, name: 'โอวัลติน'),
   ];
   final _nameController = TextEditingController();
-  int _nextId = 4;
+  int _nextId = 5;
   int get _doneCount => _items.where((item) => item.done).length;
 
   // ② lifecycle
@@ -177,7 +178,7 @@ class _ShoppingListState2 extends State<ShoppingList2> {
           itemCount: _items.length,
           itemBuilder: (context, index) {
             final item = _items[index];
-            return ShoppingRow(
+            return ShoppingRow( // loop สร้าง widget จาก list (เหมือน .map() ใน React / v-for ใน Vue)
               key: ValueKey(item.id),
               item: item,
               onToggle: () => _toggle(item),
@@ -205,6 +206,7 @@ class ShoppingRow extends StatelessWidget {
   });
 
   final ShoppingItem item;
+  // callback functions
   final VoidCallback onToggle;
   final VoidCallback onDecrease;
   final VoidCallback onIncrease;
